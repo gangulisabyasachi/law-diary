@@ -1,8 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { connectToDatabase } from './mongodb';
-import { CaseModel } from '@/models';
-import { getSeedData } from './seedData';
 
 const projectRoot = process.cwd();
 
@@ -28,6 +25,7 @@ function getStaticAppRoutes(): string[] {
         entry.name === 'api' ||
         entry.name === 'admin' ||
         entry.name === 'dashboard' ||
+        entry.name === 'share' ||
         entry.name === 'node_modules'
       ) {
         continue;
@@ -58,44 +56,10 @@ export interface SitemapEntry {
   priority: number;
 }
 
+// Client case dockets under /share/case/[id] are unlisted/private share links
+// and must never be exposed in the public sitemap.
 export async function getDynamicCaseEntries(): Promise<SitemapEntry[]> {
-  const entries: SitemapEntry[] = [];
-  let cases: any[] = [];
-
-  try {
-    const { isConnected } = await connectToDatabase();
-    if (isConnected) {
-      cases = await CaseModel.find({}, 'id status updatedAt filingDate title').lean();
-    }
-  } catch (err: any) {
-    console.warn('MongoDB connection deferred for sitemap:', err.message);
-  }
-
-  // Fallback to seed cases if DB empty or disconnected
-  if (!cases || cases.length === 0) {
-    try {
-      const seed = getSeedData();
-      cases = seed.cases || [];
-    } catch (e: any) {
-      console.warn('Fallback seed data failed:', e.message);
-    }
-  }
-
-  if (Array.isArray(cases)) {
-    for (const c of cases) {
-      if (c && c.id) {
-        const dateStr = c.updatedAt || c.filingDate || new Date();
-        entries.push({
-          url: `${BASE_URL}/share/case/${c.id}`,
-          lastModified: new Date(dateStr),
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        });
-      }
-    }
-  }
-
-  return entries;
+  return [];
 }
 
 export async function getSitemapEntries(): Promise<SitemapEntry[]> {
@@ -126,8 +90,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     };
   });
 
-  const dynamicEntries = await getDynamicCaseEntries();
-  return [...staticEntries, ...dynamicEntries];
+  return staticEntries;
 }
 
 export async function generateSitemapXml(): Promise<string> {
@@ -159,10 +122,10 @@ export async function generateSitemapXml(): Promise<string> {
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir, { recursive: true });
   }
-  const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /dashboard\nDisallow: /api/\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
+  const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /dashboard\nDisallow: /share/\nDisallow: /api/\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 
-  console.log(`✓ [Law Diary] Sitemap updated with ${entries.length} URLs (static pages & public case dockets)`);
+  console.log(`✓ [Law Diary] Sitemap updated with ${entries.length} public URLs (case dockets excluded)`);
   return xml;
 }
 

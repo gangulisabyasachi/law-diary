@@ -49,6 +49,7 @@ function getStaticAppRoutes() {
         entry.name === 'api' ||
         entry.name === 'admin' ||
         entry.name === 'dashboard' ||
+        entry.name === 'share' ||
         entry.name === 'node_modules'
       ) {
         continue;
@@ -72,53 +73,8 @@ function getStaticAppRoutes() {
   return Array.from(new Set(['/', ...staticRoutes]));
 }
 
-async function getCases() {
-  let cases = [];
-
-  // Try MongoDB if MONGODB_URI is available
-  if (process.env.MONGODB_URI) {
-    try {
-      const mongoose = (await import('mongoose')).default;
-      if (mongoose.connection.readyState !== 1) {
-        await mongoose.connect(process.env.MONGODB_URI, {
-          serverSelectionTimeoutMS: 2000,
-          connectTimeoutMS: 2000,
-          bufferCommands: false,
-        });
-      }
-      const col = mongoose.connection.collection('cases');
-      cases = await col.find({}).toArray();
-    } catch (e) {
-      // Fallback to seedData
-    }
-  }
-
-  if (!cases || cases.length === 0) {
-    try {
-      const seedModule = await import('../src/lib/seedData.ts');
-      const seed = seedModule.getSeedData();
-      cases = seed.cases || [];
-    } catch (e) {
-      // Fallback manual defaults if import needs ts loader
-      cases = [
-        { id: 'c-001', filingDate: '2023-08-12' },
-        { id: 'c-002', filingDate: '2023-11-05' },
-        { id: 'c-003', filingDate: '2024-01-15' },
-        { id: 'c-004', filingDate: '2024-02-01' },
-        { id: 'c-005', filingDate: '2024-02-18' },
-        { id: 'c-006', filingDate: '2024-02-28' },
-        { id: 'c-007', filingDate: '2024-03-05' },
-        { id: 'c-008', filingDate: '2024-03-12' },
-      ];
-    }
-  }
-
-  return cases;
-}
-
 export async function generateSitemapXml() {
   const staticRoutes = getStaticAppRoutes();
-  const cases = await getCases();
 
   const entries = [];
 
@@ -147,18 +103,6 @@ export async function generateSitemapXml() {
     });
   }
 
-  for (const c of cases) {
-    if (c && c.id) {
-      const mod = c.updatedAt || c.filingDate || new Date().toISOString();
-      entries.push({
-        loc: `${BASE_URL}/share/case/${c.id}`,
-        lastmod: new Date(mod).toISOString(),
-        changefreq: 'weekly',
-        priority: '0.7',
-      });
-    }
-  }
-
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
@@ -181,10 +125,10 @@ export async function generateSitemapXml() {
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir, { recursive: true });
   }
-  const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /dashboard\nDisallow: /api/\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
+  const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /dashboard\nDisallow: /share/\nDisallow: /api/\n\nSitemap: ${BASE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 
-  console.log(`✓ [Law Diary] Generated sitemap.xml with ${entries.length} URLs (static pages & case dockets)`);
+  console.log(`✓ [Law Diary] Generated sitemap.xml with ${entries.length} public URLs (case dockets excluded)`);
   return xml;
 }
 
