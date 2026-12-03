@@ -10,6 +10,18 @@ const BASE_URL = (
     : 'https://lawdiary.jayasreepublications.com')
 ).replace(/\/+$/, '');
 
+// Canonical public static routes so Vercel serverless runtime still lists them
+// even when src/app source files are not bundled into the lambda filesystem.
+const PUBLIC_STATIC_ROUTES = [
+  '/',
+  '/contact',
+  '/features',
+  '/login',
+  '/pricing',
+  '/security',
+  '/signup',
+];
+
 // Scan src/app for static pages
 function getStaticAppRoutes(): string[] {
   const appDir = path.join(projectRoot, 'src', 'app');
@@ -46,7 +58,7 @@ function getStaticAppRoutes(): string[] {
   }
 
   scan(appDir);
-  return Array.from(new Set(['/', ...staticRoutes]));
+  return Array.from(new Set([...PUBLIC_STATIC_ROUTES, ...staticRoutes]));
 }
 
 export interface SitemapEntry {
