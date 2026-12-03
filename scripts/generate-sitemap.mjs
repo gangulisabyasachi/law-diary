@@ -31,7 +31,7 @@ const BASE_URL = (
   process.env.SITE_URL ||
   (process.env.NEXT_PUBLIC_APP_URL && !process.env.NEXT_PUBLIC_APP_URL.includes('localhost')
     ? process.env.NEXT_PUBLIC_APP_URL
-    : 'https://lex-daily.vercel.app')
+    : 'https://lawdiary.jayasreepublications.com')
 ).replace(/\/+$/, '');
 
 // Scan src/app for static pages
