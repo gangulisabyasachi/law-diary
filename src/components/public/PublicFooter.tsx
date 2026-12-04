@@ -104,17 +104,17 @@ export function PublicFooter() {
               A private, sovereign practice management system built specifically for Advocates, Chamber Advocates, and Briefing Associates across the Supreme Court, High Courts, and Tribunals of India.
             </p>
 
-            {/* Live Operational Status Node */}
-            <div className="p-3.5 rounded-2xl bg-white/60 dark:bg-[#181818]/60 border border-[#111111]/10 dark:border-[#f3eee3]/15 space-y-2">
-              <div className="flex items-center gap-2.5 text-xs font-mono text-[#111111]/75 dark:text-[#f3eee3]/75">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">All India Benches Operational</span>
+            {/* Legal Proprietorship Disclosure */}
+            <div className="p-3.5 rounded-2xl bg-white/75 dark:bg-[#181818]/75 border border-[#111111]/15 dark:border-[#f3eee3]/20 space-y-1.5 text-xs">
+              <div className="flex items-center gap-2 font-cinzel font-bold text-[11px] text-[#d9541e] tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>LEGAL ENTITY · JAYASREE PUBLICATIONS</span>
               </div>
-              <p className="text-[11px] font-mono text-[#111111]/60 dark:text-[#f3eee3]/60 leading-tight">
-                Chamber Vakalatnama &amp; Active Judicial Dockets
+              <p className="font-serif text-[#111111]/85 dark:text-[#f3eee3]/85 leading-snug">
+                LexDaily is owned &amp; operated by <strong>Jayasree Publications</strong> (Sole Proprietorship · Proprietor: Prithwish Ganguli).
+              </p>
+              <p className="text-[11px] font-mono text-[#111111]/65 dark:text-[#f3eee3]/65">
+                EE 73, SALT LAKE, KOLKATA 700091 · +91 89100 10980 / +91 74494 27260
               </p>
             </div>
 
@@ -199,45 +199,45 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Col 3: Sovereignty & Ethics (2 Cols) */}
+          {/* Col 3: Legal Policies & Governance (2 Cols) */}
           <div className="lg:col-span-2 space-y-4">
             <h4 className="font-cinzel font-bold text-xs uppercase tracking-widest text-[#d9541e] flex items-center gap-1.5">
-              <span>Ethics &amp; Custody</span>
+              <span>Legal &amp; Policies</span>
             </h4>
             <ul className="space-y-2.5 text-xs font-serif">
               <li>
-                <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Bar Council Rule 36 Charter
+                <Link href="/about" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
+                  About Us (Jayasree Publications)
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
+                  Refund &amp; Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-policy" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
+                  Delivery &amp; Shipping Policy
                 </Link>
               </li>
               <li>
                 <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Sections 126 &amp; 129 Privilege
-                </Link>
-              </li>
-              <li>
-                <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  256-Bit Cryptographic Vault
-                </Link>
-              </li>
-              <li>
-                <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Multi-Tenant Tenant Isolation
-                </Link>
-              </li>
-              <li>
-                <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Tamper-Evident Audit Trail
-                </Link>
-              </li>
-              <li>
-                <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Database Sovereignty Options
-                </Link>
-              </li>
-              <li>
-                <Link href="/security" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Official BCI Declaration
+                  Data Security &amp; Ethics
                 </Link>
               </li>
             </ul>
@@ -261,7 +261,7 @@ export function PublicFooter() {
               </li>
               <li>
                 <Link href="/pricing" className="text-[#111111]/80 hover:text-[#d9541e] dark:text-[#f3eee3]/80 dark:hover:text-[#d9541e] transition-colors block py-0.5">
-                  Enterprise Law Firm Deployments
+                  Enterprise Chambers (₹4,999/mo)
                 </Link>
               </li>
               <li>
@@ -287,46 +287,48 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Col 5: Registrar Desk & Direct Access (2 Cols) */}
+          {/* Col 5: Registered Office & Contact Us (2 Cols) */}
           <div className="lg:col-span-2 space-y-4">
             <h4 className="font-cinzel font-bold text-xs uppercase tracking-widest text-[#d9541e] flex items-center gap-1.5">
-              <span>Registrar Desk</span>
+              <span>Contact Us</span>
             </h4>
             <div className="space-y-3 text-xs font-serif text-[#111111]/80 dark:text-[#f3eee3]/80">
               <div className="space-y-1">
                 <span className="font-cinzel font-bold text-[11px] text-[#111111] dark:text-[#f3eee3] block">
-                  Chamber Physical Office:
+                  Indian Domicile Address:
                 </span>
                 <p className="text-[11px] leading-relaxed text-[#111111]/70 dark:text-[#f3eee3]/65">
-                  Chamber Registry Desk<br />
-                  New Delhi, India
+                  Jayasree Publications<br />
+                  EE 73, SALT LAKE, KOLKATA 700091
                 </p>
               </div>
 
               <div className="space-y-1 pt-1">
                 <span className="font-cinzel font-bold text-[11px] text-[#111111] dark:text-[#f3eee3] block">
-                  Advocate Hotline:
+                  Indian Contact Number:
                 </span>
-                <a href="tel:+919811020002" className="font-mono text-[11px] text-[#d9541e] hover:underline block">
-                  +91 98110 20002
+                <div className="font-mono text-[11px] text-[#d9541e]">
+                  <a href="tel:+918910010980" className="hover:underline">+91 89100 10980</a>
+                  <span className="text-[#111111]/50 dark:text-[#f3eee3]/50"> / </span>
+                  <a href="tel:+917449427260" className="hover:underline">+91 74494 27260</a>
+                </div>
+              </div>
+
+              <div className="space-y-1 pt-1">
+                <span className="font-cinzel font-bold text-[11px] text-[#111111] dark:text-[#f3eee3] block">
+                  Support Email:
+                </span>
+                <a href="mailto:jayasreepublication@gmail.com" className="font-mono text-[11px] text-[#111111]/80 dark:text-[#f3eee3]/80 hover:underline block break-all">
+                  jayasreepublication@gmail.com
                 </a>
               </div>
 
               <div className="space-y-1 pt-1">
                 <span className="font-cinzel font-bold text-[11px] text-[#111111] dark:text-[#f3eee3] block">
-                  Registrar Email:
-                </span>
-                <a href="mailto:registrar@updatedlawdiary.in" className="font-mono text-[11px] text-[#111111]/80 dark:text-[#f3eee3]/80 hover:underline block">
-                  registrar@updatedlawdiary.in
-                </a>
-              </div>
-
-              <div className="space-y-1 pt-1">
-                <span className="font-cinzel font-bold text-[11px] text-[#111111] dark:text-[#f3eee3] block">
-                  Sitting Hours:
+                  Operating Hours:
                 </span>
                 <span className="text-[11px] font-mono text-[#111111]/60 dark:text-[#f3eee3]/60 block">
-                  Mon — Fri: 09:00 — 18:30 IST
+                  Mon — Sat: 10:00 — 19:30 IST
                 </span>
               </div>
 
@@ -335,7 +337,7 @@ export function PublicFooter() {
                   href="/contact"
                   className="inline-flex items-center gap-1.5 text-xs font-cinzel font-bold text-[#d9541e] hover:underline"
                 >
-                  <span>Dispatch Communication</span>
+                  <span>Contact Us</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -376,18 +378,33 @@ export function PublicFooter() {
       <div className="w-full px-6 md:px-10 lg:px-16 xl:px-20 relative z-10">
         <div className="pt-8 border-t border-[#111111]/10 dark:border-[#f3eee3]/15 flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono text-[#111111]/60 dark:text-[#f3eee3]/60">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-            <span>© 2026 LexDaily</span>
+            <span>
+              © {new Date().getFullYear()} LexDaily · Owned &amp; Operated by{" "}
+              <strong className="text-[#111111] dark:text-[#f3eee3]">Jayasree Publications</strong> (Prop. Prithwish Ganguli)
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link href="/security" className="hover:text-[#d9541e] transition-colors">
-              Data Sovereignty
-            </Link>
-            <Link href="/security" className="hover:text-[#d9541e] transition-colors">
-              Bar Council Charter
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+            <Link href="/about" className="hover:text-[#d9541e] transition-colors">
+              About Us
             </Link>
             <Link href="/contact" className="hover:text-[#d9541e] transition-colors">
-              Registrar Desk
+              Contact Us
+            </Link>
+            <Link href="/pricing" className="hover:text-[#d9541e] transition-colors">
+              Pricing (INR)
+            </Link>
+            <Link href="/terms" className="hover:text-[#d9541e] transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-[#d9541e] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/refund-policy" className="hover:text-[#d9541e] transition-colors">
+              Refund Policy
+            </Link>
+            <Link href="/shipping-policy" className="hover:text-[#d9541e] transition-colors">
+              Shipping Policy
             </Link>
           </div>
         </div>

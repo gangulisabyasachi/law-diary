@@ -49,10 +49,10 @@ export default function HomePage() {
   ];
 
   const chamberNavLinks = [
+    { label: "About Us", href: "/about" },
     { label: "Features", href: "/features" },
-    { label: "Security & Ethics", href: "/security" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Registrar Desk", href: "/contact" },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   return (

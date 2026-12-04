@@ -16,10 +16,10 @@ export function PublicNavbar() {
 
   const navLinks = [
     { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
     { label: "Features", href: "/features" },
-    { label: "Security & Ethics", href: "/security" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Registrar Desk", href: "/contact" },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   const isActive = (href: string) => {

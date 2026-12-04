@@ -45,10 +45,10 @@ export interface Hero3Props {
 export default function Hero3({
     brandName = 'LexDaily',
     navLinks = [
+        { label: 'About Us', href: '/about' },
         { label: 'Features', href: '/features' },
-        { label: 'Security & Ethics', href: '/security' },
         { label: 'Pricing', href: '/pricing' },
-        { label: 'Registrar Desk', href: '/contact' },
+        { label: 'Contact Us', href: '/contact' },
     ],
     language = 'EN',
     signUpLabel,

@@ -53,8 +53,8 @@ export default function ContactPage() {
         description="Connect directly with the support team for bespoke on-premise deployments, historical register migration, or team orientation across Indian jurisdictions."
         primaryCtaLabel="Dispatch Communication"
         primaryCtaHref="#contact-form"
-        secondaryCtaLabel="Call Advocate Hotline"
-        secondaryCtaHref="tel:+919811020002"
+        secondaryCtaLabel="Call Support Helpline"
+        secondaryCtaHref="tel:+918910010980"
         scrollText="Open Dispatch"
         scrollHref="#contact-form"
         bgImageSrc="/hero-contact.jpg"
@@ -69,24 +69,39 @@ export default function ContactPage() {
             <div className="p-8 sm:p-10 rounded-3xl bg-white/70 dark:bg-[#181818] border border-[#111111]/15 dark:border-[#f3eee3]/20 shadow-xs space-y-6">
               <div>
                 <h3 className="text-xl font-serif font-bold text-[#111111] dark:text-[#f3eee3]">
-                  Support Team &amp; Registry Office
+                  Jayasree Publications &amp; Support Desk
                 </h3>
                 <p className="text-xs font-serif italic text-[#111111]/75 dark:text-[#f3eee3]/70 mt-1">
-                  Dedicated assistance for practicing advocates and chamber clerks.
+                  LexDaily is owned and operated by <strong>Jayasree Publications</strong> (Sole Proprietorship · Proprietor: Prithwish Ganguli).
                 </p>
               </div>
 
               <div className="space-y-5 pt-4 border-t border-[#111111]/10 dark:border-[#f3eee3]/15 text-sm font-serif">
                 <div className="flex items-start gap-3.5">
                   <div className="w-9 h-9 rounded-xl bg-[#d9541e]/10 text-[#d9541e] flex items-center justify-center shrink-0">
+                    <Building className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="font-cinzel font-bold text-xs text-[#111111] dark:text-[#f3eee3] block">
+                      Registered Legal Entity
+                    </span>
+                    <p className="text-[#111111]/85 dark:text-[#f3eee3]/85 mt-0.5 leading-relaxed text-xs">
+                      <strong>Jayasree Publications</strong> (Sole Proprietorship)<br />
+                      Proprietor: Prithwish Ganguli
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 pt-2">
+                  <div className="w-9 h-9 rounded-xl bg-[#d9541e]/10 text-[#d9541e] flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
                     <span className="font-cinzel font-bold text-xs text-[#111111] dark:text-[#f3eee3] block">
-                      Physical Chamber Desk
+                      Registered Indian Domicile Address
                     </span>
-                    <p className="text-[#111111]/80 dark:text-[#f3eee3]/80 mt-0.5 leading-relaxed text-xs">
-                      Bar Chamber Registry Desk, New Delhi, India
+                    <p className="text-[#111111]/80 dark:text-[#f3eee3]/80 mt-0.5 leading-relaxed text-xs font-mono">
+                      EE 73, SALT LAKE, KOLKATA 700091
                     </p>
                   </div>
                 </div>
@@ -97,11 +112,11 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="font-cinzel font-bold text-xs text-[#111111] dark:text-[#f3eee3] block">
-                      Registrar Email
+                      Official Support Email
                     </span>
-                    <p className="font-mono text-xs text-[#111111] dark:text-[#f3eee3] mt-0.5">
-                      registrar@updatedlawdiary.in
-                    </p>
+                    <a href="mailto:jayasreepublication@gmail.com" className="font-mono text-xs text-[#d9541e] hover:underline mt-0.5 inline-block">
+                      jayasreepublication@gmail.com
+                    </a>
                   </div>
                 </div>
 
@@ -111,11 +126,13 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="font-cinzel font-bold text-xs text-[#111111] dark:text-[#f3eee3] block">
-                      Advocate Hotline
+                      Indian Contact Number
                     </span>
-                    <p className="font-mono text-xs text-[#111111] dark:text-[#f3eee3] mt-0.5">
-                      +91 98110 20002
-                    </p>
+                    <div className="font-mono text-xs text-[#111111] dark:text-[#f3eee3] mt-0.5">
+                      <a href="tel:+918910010980" className="hover:text-[#d9541e]">+91 89100 10980</a>
+                      {" / "}
+                      <a href="tel:+917449427260" className="hover:text-[#d9541e]">+91 74494 27260</a>
+                    </div>
                   </div>
                 </div>
 
@@ -226,7 +243,7 @@ export default function ContactPage() {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98110 00000"
+                        placeholder="+91 89100 10980"
                         className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-[#202020] border border-[#111111]/15 dark:border-[#f3eee3]/20 text-[#111111] dark:text-[#f3eee3] text-sm focus:outline-none focus:border-[#d9541e]"
                       />
                     </div>

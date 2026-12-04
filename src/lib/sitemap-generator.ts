@@ -14,12 +14,17 @@ const BASE_URL = (
 // even when src/app source files are not bundled into the lambda filesystem.
 const PUBLIC_STATIC_ROUTES = [
   '/',
+  '/about',
   '/contact',
   '/features',
   '/login',
   '/pricing',
+  '/privacy-policy',
+  '/refund-policy',
   '/security',
+  '/shipping-policy',
   '/signup',
+  '/terms',
 ];
 
 // Scan src/app for static pages

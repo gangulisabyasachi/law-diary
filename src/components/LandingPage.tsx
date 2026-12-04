@@ -855,8 +855,8 @@ export function LandingPage() {
                 Advocate / Law Firm
               </h3>
               <div className="mt-5 flex items-baseline gap-1.5">
-                <span className="text-3xl font-serif font-bold text-[#111111] dark:text-[#f3eee3]">Custom</span>
-                <span className="text-xs text-[#111111]/65 dark:text-[#f3eee3]/60">/ tailored deployment</span>
+                <span className="text-3xl font-serif font-bold text-[#111111] dark:text-[#f3eee3]">₹4,999</span>
+                <span className="text-xs text-[#111111]/65 dark:text-[#f3eee3]/60">/ month (INR)</span>
               </div>
               <p className="text-xs font-serif text-[#111111]/70 dark:text-[#f3eee3]/60 mt-2 leading-relaxed">
                 For practicing Advocates and large litigation practices across multiple high court benches.
@@ -1032,11 +1032,10 @@ export function LandingPage() {
                   <MapPin className="w-5 h-5 text-[#111111] dark:text-[#f3eee3] flex-shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-cinzel font-bold uppercase text-[#111111] dark:text-[#f3eee3]">
-                      Chamber Registry Headquarters
+                      Jayasree Publications · Registered Office
                     </h4>
-                    <p className="text-xs font-serif text-[#111111]/70 dark:text-[#f3eee3]/60 mt-1.5 leading-relaxed">
-                      Bar Chamber Registry Desk<br />
-                      New Delhi, India
+                    <p className="text-xs font-serif text-[#111111]/70 dark:text-[#f3eee3]/60 mt-1.5 leading-relaxed font-mono">
+                      EE 73, SALT LAKE, KOLKATA 700091
                     </p>
                   </div>
                 </div>
@@ -1045,10 +1044,10 @@ export function LandingPage() {
                   <Mail className="w-5 h-5 text-[#111111] dark:text-[#f3eee3] flex-shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-cinzel font-bold uppercase text-[#111111] dark:text-[#f3eee3]">
-                      Registrar Email
+                      Official Support Email
                     </h4>
                     <p className="text-xs font-mono text-[#111111] dark:text-[#f3eee3] mt-1">
-                      registrar@updatedlawdiary.in
+                      jayasreepublication@gmail.com
                     </p>
                   </div>
                 </div>
@@ -1057,10 +1056,10 @@ export function LandingPage() {
                   <Phone className="w-5 h-5 text-[#111111] dark:text-[#f3eee3] flex-shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-cinzel font-bold uppercase text-[#111111] dark:text-[#f3eee3]">
-                      Chamber Hotline
+                      Indian Contact Number
                     </h4>
                     <p className="text-xs font-mono text-[#111111] dark:text-[#f3eee3] mt-1">
-                      +91 11 2338 0000
+                      +91 89100 10980 / +91 74494 27260
                     </p>
                     <p className="text-[11px] font-serif text-[#111111]/65 dark:text-[#f3eee3]/60 mt-0.5">
                       Mon – Sat: 08:30 AM to 08:00 PM IST

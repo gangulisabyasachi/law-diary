@@ -73,8 +73,8 @@ export default function PricingPage() {
     {
       name: "Enterprise Chambers",
       tagline: "Full-scale deployment for prominent advocates and multi-advocate law firms.",
-      price: "Custom",
-      period: "/ tailored deployment",
+      price: "₹4,999",
+      period: "/ month per firm (INR)",
       cta: "Inquire with Registrar",
       isCustom: true,
       highlight: false,
@@ -156,7 +156,7 @@ export default function PricingPage() {
             </h2>
           </div>
           <p className="text-sm font-serif italic text-[#111111]/70 dark:text-[#f3eee3]/60 max-w-md">
-            All tiers include comprehensive case tracking, cause list generation, and BCI Rule 36 encryption.
+            All subscription prices are quoted in <strong>Indian Rupees (INR ₹)</strong> and operated by <strong>Jayasree Publications</strong> (Sole Proprietor: Prithwish Ganguli · EE 73, SALT LAKE, KOLKATA 700091).
           </p>
         </div>
 
